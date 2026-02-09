@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Finding Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FFE5EC 0%, #FFF0E5 50%, #E8F5E9 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #FFB6C1 0%, #FF9A8B 50%, #FFA07A 100%);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .tagline {
+            color: #fff;
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.95;
+        }
+
+        .server-status {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .status-online {
+            color: #6BCF97;
+            font-weight: bold;
+        }
+
+        .status-offline {
+            color: #FF6B9D;
+            font-weight: bold;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #98D8C8 0%, #6BCF97 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(107, 207, 151, 0.3);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(107, 207, 151, 0.4);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #FF9A8B 0%, #FF6B9D 100%);
+            box-shadow: 0 5px 15px rgba(255, 154, 139, 0.4);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #FF6B9D;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #FFE5EC;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: #FFF9FB;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #FF9A8B;
+            box-shadow: 0 0 0 3px rgba(255, 154, 139, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            background: linear-gradient(135deg, #FF9A8B 0%, #FF6B9D 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #98D8C8 0%, #6BCF97 100%);
+            box-shadow: 0 5px 15px rgba(107, 207, 151, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 8px 20px rgba(107, 207, 151, 0.4);
+        }
+
+        .job-card {
+            background: linear-gradient(135deg, #FFF9FB 0%, #FFF5E6 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #FF9A8B;
+            transition: all 0.3s ease;
+        }
+
+        .job-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(255, 154, 139, 0.2);
+        }
+
+        .job-title {
+            color: #FF6B9D;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .job-company {
+            color: #6BCF97;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .job-details {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .job-type {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: #E8F5E9;
+            color: #6BCF97;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #E8F5E9;
+            color: #6BCF97;
+            border-left: 4px solid #6BCF97;
+        }
+
+        .alert-error {
+            background: #FFE5EC;
+            color: #FF6B9D;
+            border-left: 4px solid #FF6B9D;
+        }
+
+        .auth-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .profile-info {
+            background: linear-gradient(135deg, #FFE5EC 0%, #FFF5E6 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .profile-info h3 {
+            color: #FF6B9D;
+            margin-bottom: 15px;
+        }
+
+        .profile-item {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .profile-item strong {
+            color: #FF9A8B;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FF8FA3 100%);
+        }
+
+        .search-form {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-form input,
+        .search-form select {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: #FFE5EC;
+            color: #FF6B9D;
+            padding: 5px 12px;
+            border-radius: 15px;
+            margin: 3px;
+            font-size: 0.9em;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #FF9A8B;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-form input,
+            .search-form select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌟 Job Finding Website 🌟</h1>
+            <p class="tagline">Find Your Dream Job Today!</p>
+        </header>
+
+        <div class="server-status" id="serverStatus">
+            <span class="status-offline"> Checking the connection to the server...</span>
+        </div>
+
+        <div id="authSection">
+            <div class="nav-tabs">
+                <button class="tab-btn active" onclick="showAuthTab('login')">Login</button>
+                <button class="tab-btn" onclick="showAuthTab('register')">Register</button>
+            </div>
+
+            <div id="loginSection" class="content-section active">
+                <div class="card auth-form">
+                    <h2 style="color: #FF6B9D; margin-bottom: 20px;">Welcome Back!</h2>
+                    <div id="loginAlert"></div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="loginEmail" required placeholder="test@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" required placeholder="password80">
+                        </div>
+                        <button type="submit">Login</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="registerSection" class="content-section">
+                <div class="card auth-form">
+                    <h2 style="color: #FF6B9D; margin-bottom: 20px;">Create Account</h2>
+                    <div id="registerAlert"></div>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="registerUsername" required placeholder="Luckiessa">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="registerEmail" required placeholder="test@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="registerPassword" required placeholder="min 6 chars">
+                        </div>
+                        <div class="form-group">
+                            <label>Full Name (Optional)</label>
+                            <input type="text" id="registerFullName" placeholder="Altynay Zhumagazykyzy">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone (Optional)</label>
+                            <input type="tel" id="registerPhone" placeholder="+1234567890">
+                        </div>
+                        <div class="form-group">
+                            <label>Location (Optional)</label>
+                            <input type="text" id="registerLocation" placeholder="Kazakhstan, Astana">
+                        </div>
+                        <button type="submit">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="mainSection" class="hidden">
+            <div class="nav-tabs">
+                <button class="tab-btn active" onclick="showMainTab('search')">Search Jobs</button>
+                <button class="tab-btn" onclick="showMainTab('myjobs')">My Jobs</button>
+                <button class="tab-btn" onclick="showMainTab('create')">Post Job</button>
+                <button class="tab-btn" onclick="showMainTab('profile')">Profile</button>
+                <button class="tab-btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+
+            <div id="searchSection" class="content-section active">
+                <div class="card">
+                    <h2 style="color: #FF6B9D; margin-bottom: 20px;">Search Jobs</h2>
+                    <div class="search-form">
+                        <input type="text" id="searchTitle" placeholder="Job title...">
+                        <input type="text" id="searchLocation" placeholder="Location...">
+                        <select id="searchJobType">
+                            <option value="">All Types</option>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Remote">Remote</option>
+                        </select>
+                        <button onclick="searchJobs()">Search</button>
+                    </div>
+                    <div id="searchResults"></div>
+                </div>
+            </div>
+
+            <div id="myjobsSection" class="content-section">
+                <div class="card">
+                    <h2 style="color: #FF6B9D; margin-bottom: 20px;">My Posted Jobs</h2>
+                    <div id="myJobsList"></div>
+                </div>
+            </div>
+
+            <div id="createSection" class="content-section">
+                <div class="card">
+                    <h2 style="color: #FF6B9D; margin-bottom: 20px;">Post a New Job</h2>
+                    <div id="createAlert"></div>
+                    <form id="createJobForm">
+                        <div class="form-group">
+                            <label>Job Title</label>
+                            <input type="text" id="jobTitle" required placeholder="Full Stack Developer">
+                        </div>
+                        <div class="form-group">
+                            <label>Company</label>
+                            <input type="text" id="jobCompany" required placeholder="Tech Corp">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="jobDescription" required placeholder="We are looking for..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" id="jobLocation" required placeholder="Kazakhstan, Astana">
+                        </div>
+                        <div class="form-group">
+                            <label>Salary (Optional)</label>
+                            <input type="text" id="jobSalary" placeholder="500,000₸ - 1,000,000₸">
+                        </div>
+                        <div class="form-group">
+                            <label>Job Type</label>
+                            <select id="jobType">
+                                <option value="Full-time">Full-time</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Contract">Contract</option>
+                                <option value="Internship">Internship</option>
+                                <option value="Remote">Remote</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Requirements (comma separated)</label>
+                            <input type="text" id="jobRequirements" placeholder="3+ years, React, Node.js">
+                        </div>
+                        <div class="form-group">
+                            <label>Benefits (comma separated)</label>
+                            <input type="text" id="jobBenefits" placeholder="Health insurance, 401k">
+                        </div>
+                        <button type="submit">Post Job</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="profileSection" class="content-section">
+                <div class="card">
+                    <h2 style="color: #FF6B9D; margin-bottom: 20px;">My Profile</h2>
+                    <div id="profileAlert"></div>
+                    <div id="profileView">
+                        <div class="profile-info">
+                            <h3>Profile Information</h3>
+                            <div id="profileData"></div>
+                        </div>
+                        <button onclick="showEditProfile()">Edit Profile</button>
+                    </div>
+                    <div id="profileEdit" class="hidden">
+                        <form id="updateProfileForm">
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" id="profileUsername">
+                            </div>
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="profileFullName">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="profilePhone">
+                            </div>
+                            <div class="form-group">
+                                <label>Location</label>
+                                <input type="text" id="profileLocation">
+                            </div>
+                            <div class="form-group">
+                                <label>Resume URL</label>
+                                <input type="text" id="profileResume">
+                            </div>
+                            <div class="form-group">
+                                <label>Skills (comma separated)</label>
+                                <input type="text" id="profileSkills" placeholder="JavaScript, React, Node.js">
+                            </div>
+                            <div class="btn-group">
+                                <button type="submit">Save Changes</button>
+                                <button type="button" class="btn-secondary" onclick="cancelEditProfile()">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let token = localStorage.getItem('token');
+        let currentUser = null;
+
+        // Check server status
+        async function checkServerStatus() {
+            try {
+                const response = await fetch('http://localhost:5000');
+                if (response.ok) {
+                    document.getElementById('serverStatus').innerHTML = 
+                        '<span class="status-online"> The server is working! You can use the app now.</span>';
+                    return true;
+                }
+            } catch (error) {
+                document.getElementById('serverStatus').innerHTML = 
+                    '<span class="status-offline">The server is not running. Start it: npm start</span>';
+                return false;
+            }
+        }
+
+        checkServerStatus();
+
+        if (token) {
+            document.getElementById('authSection').classList.add('hidden');
+            document.getElementById('mainSection').classList.remove('hidden');
+            loadProfile();
+            loadMyJobs();
+            searchJobs();
+        }
+
+        function showAuthTab(tab) {
+            document.querySelectorAll('#authSection .content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('#authSection .tab-btn').forEach(b => b.classList.remove('active'));
+            if (tab === 'login') {
+                document.getElementById('loginSection').classList.add('active');
+            } else {
+                document.getElementById('registerSection').classList.add('active');
+            }
+            event.target.classList.add('active');
+        }
+
+        function showMainTab(tab) {
+            document.querySelectorAll('#mainSection .content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('#mainSection .tab-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            if (tab === 'search') {
+                document.getElementById('searchSection').classList.add('active');
+                searchJobs();
+            } else if (tab === 'myjobs') {
+                document.getElementById('myjobsSection').classList.add('active');
+                loadMyJobs();
+            } else if (tab === 'create') {
+                document.getElementById('createSection').classList.add('active');
+            } else if (tab === 'profile') {
+                document.getElementById('profileSection').classList.add('active');
+                loadProfile();
+            }
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const alert = document.getElementById('registerAlert');
+            try {
+                const res = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: document.getElementById('registerUsername').value,
+                        email: document.getElementById('registerEmail').value,
+                        password: document.getElementById('registerPassword').value,
+                        fullName: document.getElementById('registerFullName').value,
+                        phone: document.getElementById('registerPhone').value,
+                        location: document.getElementById('registerLocation').value
+                    })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    alert.innerHTML = '<div class="alert alert-success"> Success! </div>';
+                    token = data.token;
+                    localStorage.setItem('token', token);
+                    setTimeout(() => {
+                        document.getElementById('authSection').classList.add('hidden');
+                        document.getElementById('mainSection').classList.remove('hidden');
+                        loadProfile();
+                    }, 1500);
+                } else {
+                    alert.innerHTML = `<div class="alert alert-error">${data.message}</div>`;
+                }
+            } catch (error) {
+                alert.innerHTML = '<div class="alert alert-error">Error. Is the server running?</div>';
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const alert = document.getElementById('loginAlert');
+            try {
+                const res = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: document.getElementById('loginEmail').value,
+                        password: document.getElementById('loginPassword').value
+                    })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    alert.innerHTML = '<div class="alert alert-success">Success!</div>';
+                    token = data.token;
+                    localStorage.setItem('token', token);
+                    setTimeout(() => {
+                        document.getElementById('authSection').classList.add('hidden');
+                        document.getElementById('mainSection').classList.remove('hidden');
+                        loadProfile();
+                        loadMyJobs();
+                        searchJobs();
+                    }, 1000);
+                } else {
+                    alert.innerHTML = `<div class="alert alert-error">${data.message}</div>`;
+                }
+            } catch (error) {
+                alert.innerHTML = '<div class="alert alert-error">Error. Is the server running?</div>';
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('token');
+            token = null;
+            document.getElementById('mainSection').classList.add('hidden');
+            document.getElementById('authSection').classList.remove('hidden');
+            document.getElementById('loginForm').reset();
+        }
+
+        async function loadProfile() {
+            try {
+                const res = await fetch(`${API_URL}/users/profile`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    currentUser = await res.json();
+                    displayProfile(currentUser);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function displayProfile(user) {
+            document.getElementById('profileData').innerHTML = `
+                <div class="profile-item"><strong>Username:</strong> ${user.username}</div>
+                <div class="profile-item"><strong>Email:</strong> ${user.email}</div>
+                <div class="profile-item"><strong>Full Name:</strong> ${user.fullName || 'Not set'}</div>
+                <div class="profile-item"><strong>Phone:</strong> ${user.phone || 'Not set'}</div>
+                <div class="profile-item"><strong>Location:</strong> ${user.location || 'Not set'}</div>
+                <div class="profile-item"><strong>Resume:</strong> ${user.resume || 'Not uploaded'}</div>
+                <div class="profile-item">
+                    <strong>Skills:</strong><br>
+                    ${user.skills && user.skills.length > 0 
+                        ? user.skills.map(s => `<span class="skill-tag">${s}</span>`).join('') 
+                        : 'No skills'}
+                </div>
+            `;
+        }
+
+        function showEditProfile() {
+            document.getElementById('profileView').classList.add('hidden');
+            document.getElementById('profileEdit').classList.remove('hidden');
+            document.getElementById('profileUsername').value = currentUser.username || '';
+            document.getElementById('profileFullName').value = currentUser.fullName || '';
+            document.getElementById('profilePhone').value = currentUser.phone || '';
+            document.getElementById('profileLocation').value = currentUser.location || '';
+            document.getElementById('profileResume').value = currentUser.resume || '';
+            document.getElementById('profileSkills').value = currentUser.skills ? currentUser.skills.join(', ') : '';
+        }
+
+        function cancelEditProfile() {
+            document.getElementById('profileEdit').classList.add('hidden');
+            document.getElementById('profileView').classList.remove('hidden');
+        }
+
+        document.getElementById('updateProfileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const alert = document.getElementById('profileAlert');
+            try {
+                const skills = document.getElementById('profileSkills').value.split(',').map(s => s.trim()).filter(s => s);
+                const res = await fetch(`${API_URL}/users/profile`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        username: document.getElementById('profileUsername').value,
+                        fullName: document.getElementById('profileFullName').value,
+                        phone: document.getElementById('profilePhone').value,
+                        location: document.getElementById('profileLocation').value,
+                        resume: document.getElementById('profileResume').value,
+                        skills: skills
+                    })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    alert.innerHTML = '<div class="alert alert-success">Updated!</div>';
+                    currentUser = data;
+                    displayProfile(data);
+                    cancelEditProfile();
+                    setTimeout(() => { alert.innerHTML = ''; }, 3000);
+                } else {
+                    alert.innerHTML = `<div class="alert alert-error">${data.message}</div>`;
+                }
+            } catch (error) {
+                alert.innerHTML = '<div class="alert alert-error">Error</div>';
+            }
+        });
+
+        document.getElementById('createJobForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const alert = document.getElementById('createAlert');
+            try {
+                const requirements = document.getElementById('jobRequirements').value.split(',').map(r => r.trim()).filter(r => r);
+                const benefits = document.getElementById('jobBenefits').value.split(',').map(b => b.trim()).filter(b => b);
+                const res = await fetch(`${API_URL}/jobs`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        title: document.getElementById('jobTitle').value,
+                        company: document.getElementById('jobCompany').value,
+                        description: document.getElementById('jobDescription').value,
+                        location: document.getElementById('jobLocation').value,
+                        salary: document.getElementById('jobSalary').value,
+                        jobType: document.getElementById('jobType').value,
+                        requirements: requirements,
+                        benefits: benefits
+                    })
+                });
+                if (res.ok) {
+                    alert.innerHTML = '<div class="alert alert-success">The vacancy has been created!</div>';
+                    document.getElementById('createJobForm').reset();
+                    setTimeout(() => { 
+                        alert.innerHTML = '';
+                        showMainTab('myjobs');
+                        loadMyJobs();
+                    }, 2000);
+                }
+            } catch (error) {
+                alert.innerHTML = '<div class="alert alert-error">Error</div>';
+            }
+        });
+
+        async function searchJobs() {
+            const results = document.getElementById('searchResults');
+            results.innerHTML = '<div class="loading">Loading...</div>';
+            try {
+                const title = document.getElementById('searchTitle').value;
+                const location = document.getElementById('searchLocation').value;
+                const jobType = document.getElementById('searchJobType').value;
+                let url = `${API_URL}/jobs/search?`;
+                if (title) url += `title=${encodeURIComponent(title)}&`;
+                if (location) url += `location=${encodeURIComponent(location)}&`;
+                if (jobType) url += `jobType=${encodeURIComponent(jobType)}&`;
+                const res = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const jobs = await res.json();
+                    displayJobs(jobs, results);
+                }
+            } catch (error) {
+                results.innerHTML = '<div class="alert alert-error">Error</div>';
+            }
+        }
+
+        async function loadMyJobs() {
+            const list = document.getElementById('myJobsList');
+            list.innerHTML = '<div class="loading">Loading...</div>';
+            try {
+                const res = await fetch(`${API_URL}/jobs`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const jobs = await res.json();
+                    displayMyJobs(jobs, list);
+                }
+            } catch (error) {
+                list.innerHTML = '<div class="alert alert-error">Error</div>';
+            }
+        }
+
+        function displayJobs(jobs, container) {
+            if (jobs.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999;">No vacancies</p>';
+                return;
+            }
+            container.innerHTML = jobs.map(job => `
+                <div class="job-card">
+                    <h3 class="job-title">${job.title}</h3>
+                    <p class="job-company">${job.company}</p>
+                    <p class="job-details">${job.location}</p>
+                    ${job.salary ? `<p class="job-details">${job.salary}</p>` : ''}
+                    <p class="job-details">${job.description.substring(0, 150)}...</p>
+                    <div>
+                        <span class="job-type">${job.jobType}</span>
+                        <span class="job-type" style="background: #FFE5EC; color: #FF6B9D;">${job.status}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function displayMyJobs(jobs, container) {
+            if (jobs.length === 0) {
+                container.innerHTML = "<p style='text-align: center; color: #999;'> You haven't created any vacancies yet.</p>";
+                return;
+            }
+            container.innerHTML = jobs.map(job => `
+                <div class="job-card">
+                    <h3 class="job-title">${job.title}</h3>
+                    <p class="job-company">${job.company}</p>
+                    <p class="job-details">${job.location}</p>
+                    ${job.salary ? `<p class="job-details">${job.salary}</p>` : ''}
+                    <p class="job-details">${job.description}</p>
+                    <div style="margin: 10px 0;">
+                        <span class="job-type">${job.jobType}</span>
+                        <span class="job-type" style="background: #FFE5EC; color: #FF6B9D;">${job.status}</span>
+                    </div>
+                    ${job.requirements && job.requirements.length > 0 ? `
+                        <p class="job-details"><strong>Requirements:</strong> ${job.requirements.join(', ')}</p>
+                    ` : ''}
+                    ${job.benefits && job.benefits.length > 0 ? `
+                        <p class="job-details"><strong>Benefits:</strong> ${job.benefits.join(', ')}</p>
+                    ` : ''}
+                    <button class="btn-delete" onclick="deleteJob('${job._id}')">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        async function deleteJob(id) {
+            if (!confirm('Delete job posting?')) return;
+            try {
+                const res = await fetch(`${API_URL}/jobs/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) loadMyJobs();
+            } catch (error) {
+                alert('Error');
+            }
+        }
+    </script>
+</body>
+</html>
